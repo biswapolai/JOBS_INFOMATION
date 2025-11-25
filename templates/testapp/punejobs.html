@@ -1,0 +1,31 @@
+{% extends "testapp/base.html" %}
+{% block body_block %}
+{% if pune_job %}
+
+<h1 align='center'>Welcome To PUNE JOBS LIST</h1>
+<div class="container" align='center'>
+<table border='3'>
+    <thead>
+        <th>Date</th>
+        <th>Company</th>
+        <th>Title</th>
+        <th>Eligibility</th>
+        <th>Address</th>
+        <th>PhoneNumber</th>
+    </thead>
+    {% for job in pune_job %}
+    <tr>
+        <td>{{job.date}}</td>
+        <td>{{job.company}}</td>
+        <td>{{job.title}}</td>
+        <td>{{job.eligibility}}</td>
+        <td>{{job.address}}</td>
+        <td>{{job.phonenumber}}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% else %}
+<h1>No Job is There</h1>
+{% endif %}
+{% endblock %}

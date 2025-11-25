@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Navbar</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: #111;
+        color: white;
+    }
+
+    /* Navbar container */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 50px;
+        background: linear-gradient(90deg, #ff004f, #00ffee, #ffeb3b, #ff004f);
+        background-size: 300% 300%;
+        animation: rainbow 6s linear infinite;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    /* Left: Logo */
+    .navbar .logo {
+        color: white;
+        font-size: 30px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px #fff;
+    }
+
+    /* Center: Jobs links */
+    .navbar .center-links a {
+        margin: 0 15px;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        background: linear-gradient(90deg, #ff004f, #00ffee, #ffeb3b, #ff004f);
+        background-size: 300% 300%;
+        animation: rainbow 4s linear infinite;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .navbar .center-links a:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 15px white;
+    }
+
+    /* Right: Auth links */
+    .navbar .auth-links a {
+        margin-left: 15px;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        background: linear-gradient(90deg, #00ffee, #ff004f, #ffeb3b, #00ffee);
+        background-size: 300% 300%;
+        animation: rainbow 3s linear infinite;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .navbar .auth-links a:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 15px white;
+    }
+
+    /* Animations */
+    @keyframes rainbow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <!-- Left: Logo -->
+        <div class="logo">Jobs</div>
+
+        <!-- Center: Job links -->
+        <div class="center-links">
+            <a href="/hydjob">HydJobs</a>
+            <a href="/bangjob">BngJobs</a>
+            <a href="/punejob">PuneJobs</a>
+        </div>
+
+        <!-- Right: Signup/Login/Logout -->
+        <div class="auth-links">
+            <a href="/signupform">Signup</a>
+            <a href="/accounts/login/">Login</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    {% block body_block %}{% endblock %}
+
+</body>
+</html>
+
+
+

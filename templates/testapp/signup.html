@@ -1,0 +1,11 @@
+{% extends "testapp/base.html" %}
+{% block body_block %}
+<div class="container" align='center'>
+    <h1>Please signup to access The Portal</h1>
+    <form method="post">
+        {{form.as_p}}
+        {% csrf_token %}
+        <input type="submit" value="Signup">
+    </form>
+</div>
+{% endblock %}
